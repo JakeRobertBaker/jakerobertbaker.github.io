@@ -71,19 +71,21 @@
   <section>
     <h2>Every lap</h2>
     <p class="note">Each driver's best lap is boxed.</p>
-    <table class="laps">
-      <thead>
-        <tr><th>Lap</th>{#each drivers as d, i}{#if shown[i]}<th>{d.name}</th>{/if}{/each}</tr>
-      </thead>
-      <tbody>
-        {#each { length: laps } as _, n}
-          <tr>
-            <th scope="row">{n + 1}</th>
-            {#each drivers as d, i}{#if shown[i]}<td><span class:best={d.laps[n] === d.best}>{d.laps[n] ? fmt(d.laps[n]) : ''}</span></td>{/if}{/each}
-          </tr>
-        {/each}
-      </tbody>
-    </table>
+    <div class="scroll">
+      <table class="laps">
+        <thead>
+          <tr><th>Lap</th>{#each drivers as d, i}{#if shown[i]}<th>{d.name}</th>{/if}{/each}</tr>
+        </thead>
+        <tbody>
+          {#each { length: laps } as _, n}
+            <tr>
+              <th scope="row">{n + 1}</th>
+              {#each drivers as d, i}{#if shown[i]}<td><span class:best={d.laps[n] === d.best}>{d.laps[n] ? fmt(d.laps[n]) : ''}</span></td>{/if}{/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
   </section>
 </div>
 
@@ -167,7 +169,9 @@
   button[aria-pressed='false'] { color: var(--ink-2); }
   button[aria-pressed='false'] i { background: none; }
 
-  .laps { margin-top: 12px; font-size: 14px; }
+  /* Fonts vary in width: scroll the table, not the page. The 5px leaves room for .best. */
+  .scroll { overflow-x: auto; margin: 12px -5px 0 0; padding-right: 5px; }
+  .laps { font-size: 14px; }
   .laps td, .laps tbody th { height: 28px; }
   .laps th:first-child { width: 28px; padding: 0; text-align: left; color: var(--ink-2); }
   .best { padding: 3px 5px; margin-right: -5px; background: var(--ink); color: var(--surface); }
