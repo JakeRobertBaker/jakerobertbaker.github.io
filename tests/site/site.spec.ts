@@ -341,3 +341,24 @@ test('proof graph cards can be dragged by their title links', async ({ page }) =
   await expect.poll(() => card.getAttribute('style')).not.toBe(before);
   await page.mouse.up();
 });
+
+test('kart race charts share one lap, follow the site theme and keep the driver filter below the header', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
+  for (const width of [320, 390, 900, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/karting/race_18/');
+    await expect(page.locator('astro-island[ssr]')).toHaveCount(0); // Hydrated.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const filter = page.getByRole('group', { name: 'Drivers shown' });
+    await expect(filter).toHaveCSS('background-color', 'rgb(251, 248, 239)');
+    await page.getByRole('heading', { name: 'Consistency' }).evaluate((heading) => heading.scrollIntoView());
+    await expect(page.locator('html')).toHaveAttribute('data-masthead-away', '');
+    // Clickable, so no fixed site control covers it.
+    await filter.getByRole('button', { name: 'Jake' }).click();
+    await expect(page.locator('.race polyline')).toHaveCount(8);
+  }
+  const charts = page.locator('.race').getByRole('slider');
+  await charts.first().press('ArrowLeft');
+  await expect(charts.last()).toHaveAttribute('aria-valuenow', '19');
+});
