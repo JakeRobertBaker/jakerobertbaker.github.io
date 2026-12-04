@@ -4,7 +4,7 @@ For Markdown syntax, page structure and transcription conventions, use [Notes Tr
 
 ## Adding a page
 
-1. Create a `.md` file under `src/content/docs/`, following the template's frontmatter and formatting conventions. Use `.mdx` only when imported components are needed; React is not installed or required.
+1. Create a `.md` file under `src/content/docs/`, following the template's frontmatter and formatting conventions. Use `.mdx` only when imported components are needed; For interactive pages, use Svelte components (see [Kart races](#kart-races)).
 2. To include the page in the sidebar, add a `- slug:` entry to the appropriate group in `src/data/navigation.yaml`: its path relative to `src/content/docs/`, without `.md` or a leading slash, e.g. `mathematics/problems/new_problem`. An optional `label` overrides the title. Preserve the curated groups and order.
 3. Preview the page, check its math/navigation, and follow the [workflow](../README.md#workflow) and [preview instructions](site-preview.md).
 
@@ -63,3 +63,7 @@ import TheoremGraph from '../../../../../components/TheoremGraph.astro';
 - The build lays out each graph (`bestLayout` in `src/scripts/theorem-graph/layout.ts`): it runs a force simulation from many seeded starting positions and keeps the one with the fewest crossing arrows and arrows through cards. The browser only refines that layout to the measured card sizes, so graphs render without a layout delay and look the same on every load; Relayout returns to the build's layout after dragging.
 
 [Theory Graph](../src/content/docs/mathematics/theory_graph/theory_graph.mdx) documents the syntax with a small example; [Fundamental Axiom Theory Graph](../src/content/docs/mathematics/analysis/companion_to_analysis/fundamental_axiom_theory_graph.mdx) is the working analysis graph.
+
+## Kart races
+
+[Race 18](../src/content/docs/karting/race_18.mdx) renders `src/components/kart-race/` (Svelte, hydrated with `client:load`) from `src/data/karting/race_18.json`. For another race, add a data file, a page and a sidebar entry. Drivers are listed in finishing order, at most five. Styles are scoped to the component.

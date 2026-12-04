@@ -91,5 +91,10 @@
       slug: deep_learning/attention_is_all_you_need
     - label: CLIP & SigLIP Losses
       slug: deep_learning/clip_losses
+- label: Other
+  collapsed: true
+  items:
+    - label: Kart Race 18
+      slug: karting/race_18
 - label: About
   slug: about

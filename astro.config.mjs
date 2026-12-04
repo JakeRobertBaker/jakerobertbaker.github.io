@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 import { copyFile } from 'node:fs/promises';
 import starlight from '@astrojs/starlight';
+import svelte from '@astrojs/svelte';
 import { unified } from '@astrojs/markdown-remark';
 import { notesMarkdown } from './src/lib/markdown/index.mjs';
 import { loadBooks } from './src/lib/books.mjs';
@@ -48,7 +49,7 @@ export default defineConfig({
     head: [{ tag: 'meta', attrs: {
       name: 'google-site-verification', content: 'gEOmW-qgr_yKbiRv9hNzVzRaIHlBm7kxsZTmr8coNRI',
     } }],
-  }), {
+  }), svelte(), {
     name: 'legacy-sitemap-url',
     hooks: {
       'astro:build:done': async ({ dir }) => {
