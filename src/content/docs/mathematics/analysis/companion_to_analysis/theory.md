@@ -127,3 +127,36 @@ We can use this to inductively construct an increasing subsequence. Hence (B).
 :::proof{proves="#thm-bolzano-wierstrass" uses="#def-fundamental-axiom"}
 We have a monotonic subsequence $x_{n(j)}$ by $\by{lem-monotonic-subsequence}$. We have $x_{n(j)} \leq K \ \forall j \in \mathbb{N}$. Fundamental axiom makes this monotonic subsequence convergent. 
 :::
+
+:::theorem[Higher-Dimension-Bolzano-Wierstrass]{#thm-high-dim-bolzano-wierstrass n=4.12 book=Korner}
+
+If
+
+- $x_{n} \in \mathbb{R}^{M}$
+- there exists $K \in \mathbb{R}$ such that $\lVert x_n \rVert \leq K \ \forall n \in N$ 
+
+Then there exists a subsequence $n(1) < n(2) < \dots$ and some $x \in \mathbb{R}^{M}$ such that $x_{n(j)} \to x$ as $j \to \infty$.
+
+:::
+
+:::proof{proves="#thm-high-dim-bolzano-wierstrass"}
+This has been proven for $M=1$. Assume true for $M-1$.
+
+Let's consider $x_{n} \in \mathbb{R}^{M}$ such that $\lVert x_{n} \rVert \leq K \forall n \in \mathbb{N}$.
+
+Let $x[a:b]$ denote $\left( x_{a}, x_{a+1}, \dots, x_b \right)$.
+
+We have $\lVert x_{n}[1:M-1] \rVert \leq K \ \forall n \in \mathbb{N}$. 
+
+The inductive hypothesis gives us a subsequence $r(1) < r(2) \dots$ and some $u \in \mathbb{R}^{M-1}$ such that
+
+$x_{r(j)}[1:M-1] \to u$ as $j \to \infty$.
+
+We then have that $\lVert x_{r(j)} \rVert \leq K \ \forall j \in \mathbb{N}$.
+
+Therefore $\lVert x_{r(j)}[M] \rVert \leq K \ \forall j \in \mathbb{N}$. We can apply 1D Bolzano-Wierstrass to obtain a subsequence $s(j)$ and some $v \in \mathbb{R}$ such that
+
+$x_{r(s(j))} \to v$ as $j \to \infty$
+
+:::
+
